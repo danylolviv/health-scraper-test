@@ -1,19 +1,19 @@
-import React, { useCallback } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  RefreshControl,
-  TouchableOpacity,
-  Alert,
-  Platform,
-} from 'react-native';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useSleepData } from '@/hooks/use-sleep-data';
 import { healthKitService } from '@/services/healthkit';
+import React, { useCallback } from 'react';
+import {
+  Alert,
+  Platform,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 export function SleepTracker() {
   const colorScheme = useColorScheme();
@@ -84,6 +84,7 @@ export function SleepTracker() {
 
       return (
         <View style={styles.messageContainer}>
+          <Text>isHealthKitAvailable: {isHealthKitAvailable.toString()}</Text>
           <IconSymbol name="exclamationmark.triangle" size={48} color={colors.icon} />
           <Text style={[styles.messageTitle, { color: colors.text }]}>
             {isExpoGo ? 'Development Mode' : 'HealthKit Not Available'}
